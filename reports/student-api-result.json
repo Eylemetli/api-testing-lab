@@ -1,0 +1,3436 @@
+{
+  "collection": {
+    "_": {
+      "postman_id": "f1bbd5d5-4e3a-4fac-ba44-7f1fdc9d4fc6",
+      "exporter_id": "34649989"
+    },
+    "item": [
+      {
+        "id": "613737ea-3a76-4383-bc76-18e9f1da10d1",
+        "name": "Create Student",
+        "request": {
+          "url": {
+            "path": [
+              "students"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Test Student\",\r\n    \"email\": \"student-{{$guid}}@example.com\",\r\n    \"age\": 22\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "3c2701d2-2589-45e1-857d-11dd471eb233",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status code is 201\", function () {",
+                "    pm.response.to.have.status(201);",
+                "});",
+                "",
+                "pm.test(\"Student name is correct\", function () {",
+                "    pm.expect(pm.response.json().name)",
+                "        .to.eql(\"Test Student\");",
+                "});",
+                "",
+                "pm.test(\"Student ID is valid\", function () {",
+                "    pm.expect(pm.response.json().id)",
+                "        .to.be.a(\"number\");",
+                "});",
+                "",
+                "// Ogrenci ID degerini sonraki istekler icin kaydet",
+                "if (pm.response.code === 201) {",
+                "    pm.collectionVariables.set(",
+                "        \"studentId\", pm.response.json().id",
+                "    );",
+                "}"
+              ],
+              "_lastExecutionId": "22735365-c613-4f88-af11-8f8b87c654b3"
+            }
+          }
+        ]
+      },
+      {
+        "id": "38362c37-02b8-4b51-b0d8-1688866d45ea",
+        "name": "Get Student",
+        "request": {
+          "url": {
+            "path": [
+              "students",
+              "{{studentId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "50a546f8-ee0e-46ce-935f-99f9ce205b30",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status code is 200\", function () {",
+                "    pm.response.to.have.status(200);",
+                "});",
+                "",
+                "pm.test(\"Student ID is correct\", function () {",
+                "    pm.expect(pm.response.json().id)",
+                "        .to.eql(Number(pm.collectionVariables.get(\"studentId\")));",
+                "});"
+              ],
+              "_lastExecutionId": "c748ecc1-64ef-4b4d-9136-ddd1c675adf2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d288e302-717f-4cd8-949d-b639bf4a1871",
+        "name": "Update Student",
+        "request": {
+          "url": {
+            "path": [
+              "students",
+              "{{studentId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Updated Student\"\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "52b5fe1f-ddf4-4255-99ed-60223e57281a",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status code is 200\", function () {",
+                "    pm.response.to.have.status(200);",
+                "});",
+                "",
+                "pm.test(\"Student name is updated\", function () {",
+                "    pm.expect(pm.response.json().name)",
+                "        .to.eql(\"Updated Student\");",
+                "});"
+              ],
+              "_lastExecutionId": "aad7e6fc-02e2-40ea-8e9d-6ad79bbd6039"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c7cf7287-8b94-4d64-88cc-950c70aacc2d",
+        "name": "Get Updated Student",
+        "request": {
+          "url": {
+            "path": [
+              "students",
+              "{{studentId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "8cc4cf63-2b6b-4c0e-bb80-2a4c13a27fdc",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status code is 200\", function () {",
+                "    pm.response.to.have.status(200);",
+                "});",
+                "",
+                "pm.test(\"Updated name is correct\", function () {",
+                "    pm.expect(pm.response.json().name)",
+                "        .to.eql(\"Updated Student\");",
+                "});"
+              ],
+              "_lastExecutionId": "a87e6745-174e-4bf8-bf5f-cd076fc614a0"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cfd0789f-55b5-4128-97dc-ffa462363c17",
+        "name": "Delete Student",
+        "request": {
+          "url": {
+            "path": [
+              "students",
+              "{{studentId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "6079c74d-c030-49d5-b1e9-2acfb4bf2f75",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status code is 204\", function () {",
+                "    pm.response.to.have.status(204);",
+                "});"
+              ],
+              "_lastExecutionId": "9d19973d-0e3f-4203-9876-68d265c3296a"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6d98631c-8d01-4998-9467-8b2ebf1b4131",
+        "name": "Get Deleted Student",
+        "request": {
+          "url": {
+            "path": [
+              "students",
+              "{{studentId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "e3aeb7ff-9e39-4cda-a201-e2a622f40d4e",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Deleted student returns 404\", function () {",
+                "    pm.response.to.have.status(404);",
+                "});"
+              ],
+              "_lastExecutionId": "572849f8-568c-4a99-ae3c-3503be4530b7"
+            }
+          }
+        ]
+      },
+      {
+        "id": "dea52b4c-961f-4fd1-a0ef-29b5f05f4b3a",
+        "name": "Negatif test",
+        "request": {
+          "url": {
+            "path": [
+              "students"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"email\": \"student-{{$guid}}@example.com\",\r\n    \"age\": 22\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "ff127dff-5630-4679-a6c8-614abe94178d",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Missing name returns 422\", function () {",
+                "    pm.response.to.have.status(422);",
+                "});"
+              ],
+              "_lastExecutionId": "95643c71-29aa-411f-ab5a-77b4dc338506"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9fa66be7-dee7-475d-ab43-699f7253ad72",
+        "name": "Minimum Age Invalid",
+        "request": {
+          "url": {
+            "path": [
+              "students"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-{{$guid}}@example.com\",\r\n    \"age\": 17\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "9bbe8eb4-5c4c-4c3d-b6b4-d86cdd4c6da5",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Invalid age returns 422\", function () {",
+                "    pm.response.to.have.status(422);",
+                "});"
+              ],
+              "_lastExecutionId": "d2deb922-5086-4cf0-9a93-10a2b3966495"
+            }
+          }
+        ]
+      },
+      {
+        "id": "31d39b4c-3a12-4f89-bb6f-9e7ed1a928bc",
+        "name": "Minimum Age Valid",
+        "request": {
+          "url": {
+            "path": [
+              "students"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-{{$guid}}@example.com\",\r\n    \"age\": 18\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5f7b1f0f-c6b3-49e1-8533-1c8b538619cb",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Valid age returns 201\", function () {",
+                "    pm.response.to.have.status(201);",
+                "});"
+              ],
+              "_lastExecutionId": "d8ab8a3f-f355-401a-a0f7-e659ad31ae92"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ae158f3c-fdc3-4a11-9633-5e66834fd22d",
+        "name": "Maximum Age Valid",
+        "request": {
+          "url": {
+            "path": [
+              "students"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-{{$guid}}@example.com\",\r\n    \"age\": 70\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "9433884c-a4df-460b-994e-47624a05c12c",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Valid age returns 201\", function () {",
+                "    pm.response.to.have.status(201);",
+                "});"
+              ],
+              "_lastExecutionId": "7b1670cd-9b6c-449f-b33f-02e7a427f0d4"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fb2903a0-8c87-452b-93b9-5a209cdf026f",
+        "name": "Maximum Age Invalid",
+        "request": {
+          "url": {
+            "path": [
+              "students"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-{{$guid}}@example.com\",\r\n    \"age\": 71\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "6925cb00-48b1-40ab-b9da-ba9aaee65013",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Invalid age returns 422\", function () {",
+                "    pm.response.to.have.status(422);",
+                "});"
+              ],
+              "_lastExecutionId": "62ea6aaa-b616-41ba-ab69-310fe4c7a5cb"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:8001",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "studentId"
+      }
+    ],
+    "info": {
+      "_postman_id": "f1bbd5d5-4e3a-4fac-ba44-7f1fdc9d4fc6",
+      "name": "Student API Tests",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "id": "19caef96-b9ad-49c6-865d-a08dc4c2b87a",
+    "values": []
+  },
+  "globals": {
+    "id": "7a2996c2-1e2a-40ba-bb10-64d17169123c",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 11,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 9.090909090909092,
+      "responseMin": 3,
+      "responseMax": 58,
+      "responseSd": 15.494600499144825,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1798395160767,
+      "completed": 1798395161677
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 11,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "86d31f67-ee78-473e-bab0-1876732debb0",
+          "httpRequestId": "f9e7d43f-1b56-4ebb-8972-6af04cb58c39"
+        },
+        "item": {
+          "id": "613737ea-3a76-4383-bc76-18e9f1da10d1",
+          "name": "Create Student",
+          "request": {
+            "url": {
+              "path": [
+                "students"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Test Student\",\r\n    \"email\": \"student-{{$guid}}@example.com\",\r\n    \"age\": 22\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "3c2701d2-2589-45e1-857d-11dd471eb233",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Student name is correct\", function () {",
+                  "    pm.expect(pm.response.json().name)",
+                  "        .to.eql(\"Test Student\");",
+                  "});",
+                  "",
+                  "pm.test(\"Student ID is valid\", function () {",
+                  "    pm.expect(pm.response.json().id)",
+                  "        .to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "// Ogrenci ID degerini sonraki istekler icin kaydet",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(",
+                  "        \"studentId\", pm.response.json().id",
+                  "    );",
+                  "}"
+                ],
+                "_lastExecutionId": "22735365-c613-4f88-af11-8f8b87c654b3"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1e05fcb2-d639-4c68-ab17-d5e2941b2f52",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "122",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Test Student\",\r\n    \"email\": \"student-ad5572ea-a22f-4b62-ba37-2a7f81d37e92@example.com\",\r\n    \"age\": 22\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "7bdb5a43-4baf-419a-a3c0-f0dab88fcbcb",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:40 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "106"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              84,
+              101,
+              115,
+              116,
+              32,
+              83,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              45,
+              97,
+              100,
+              53,
+              53,
+              55,
+              50,
+              101,
+              97,
+              45,
+              97,
+              50,
+              50,
+              102,
+              45,
+              52,
+              98,
+              54,
+              50,
+              45,
+              98,
+              97,
+              51,
+              55,
+              45,
+              50,
+              97,
+              55,
+              102,
+              56,
+              49,
+              100,
+              51,
+              55,
+              101,
+              57,
+              50,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              50,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 58,
+          "responseSize": 106
+        },
+        "id": "613737ea-3a76-4383-bc76-18e9f1da10d1",
+        "assertions": [
+          {
+            "assertion": "Status code is 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Student name is correct",
+            "skipped": false
+          },
+          {
+            "assertion": "Student ID is valid",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "57bd2282-20e6-4d5b-9d43-df925f2a75c9",
+          "length": 11,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "f468ccdd-5786-4d25-aa4a-1ae3b0a1fdce"
+        },
+        "item": {
+          "id": "38362c37-02b8-4b51-b0d8-1688866d45ea",
+          "name": "Get Student",
+          "request": {
+            "url": {
+              "path": [
+                "students",
+                "{{studentId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "50a546f8-ee0e-46ce-935f-99f9ce205b30",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Student ID is correct\", function () {",
+                  "    pm.expect(pm.response.json().id)",
+                  "        .to.eql(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "});"
+                ],
+                "_lastExecutionId": "c748ecc1-64ef-4b4d-9136-ddd1c675adf2"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2c757773-1b74-424e-baaf-f9bd59a9e414",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "4354c2d0-6c8e-4be7-8f3e-392f1b3ece67",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:40 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "106"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              84,
+              101,
+              115,
+              116,
+              32,
+              83,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              45,
+              97,
+              100,
+              53,
+              53,
+              55,
+              50,
+              101,
+              97,
+              45,
+              97,
+              50,
+              50,
+              102,
+              45,
+              52,
+              98,
+              54,
+              50,
+              45,
+              98,
+              97,
+              51,
+              55,
+              45,
+              50,
+              97,
+              55,
+              102,
+              56,
+              49,
+              100,
+              51,
+              55,
+              101,
+              57,
+              50,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              50,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 106
+        },
+        "id": "38362c37-02b8-4b51-b0d8-1688866d45ea",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Student ID is correct",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c493782c-6053-4da6-bc93-70e55422f5b0",
+          "length": 11,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "ea9f69d0-462a-483b-b76b-826fbac05d7a"
+        },
+        "item": {
+          "id": "d288e302-717f-4cd8-949d-b639bf4a1871",
+          "name": "Update Student",
+          "request": {
+            "url": {
+              "path": [
+                "students",
+                "{{studentId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Updated Student\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "52b5fe1f-ddf4-4255-99ed-60223e57281a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Student name is updated\", function () {",
+                  "    pm.expect(pm.response.json().name)",
+                  "        .to.eql(\"Updated Student\");",
+                  "});"
+                ],
+                "_lastExecutionId": "aad7e6fc-02e2-40ea-8e9d-6ad79bbd6039"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e0b0651a-736a-4dca-bf15-7237605c8add",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "35",
+              "system": true
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Updated Student\"\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "4e28268a-6881-404c-8808-4dbd8e0b9c5b",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:40 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "109"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              85,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              32,
+              83,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              45,
+              97,
+              100,
+              53,
+              53,
+              55,
+              50,
+              101,
+              97,
+              45,
+              97,
+              50,
+              50,
+              102,
+              45,
+              52,
+              98,
+              54,
+              50,
+              45,
+              98,
+              97,
+              51,
+              55,
+              45,
+              50,
+              97,
+              55,
+              102,
+              56,
+              49,
+              100,
+              51,
+              55,
+              101,
+              57,
+              50,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              50,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 109
+        },
+        "id": "d288e302-717f-4cd8-949d-b639bf4a1871",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Student name is updated",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c7d56a14-4666-4563-8cec-b9f00fc53ec1",
+          "length": 11,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "918e190e-0daa-4638-b4fa-67ce64bfc978"
+        },
+        "item": {
+          "id": "c7cf7287-8b94-4d64-88cc-950c70aacc2d",
+          "name": "Get Updated Student",
+          "request": {
+            "url": {
+              "path": [
+                "students",
+                "{{studentId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8cc4cf63-2b6b-4c0e-bb80-2a4c13a27fdc",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Updated name is correct\", function () {",
+                  "    pm.expect(pm.response.json().name)",
+                  "        .to.eql(\"Updated Student\");",
+                  "});"
+                ],
+                "_lastExecutionId": "a87e6745-174e-4bf8-bf5f-cd076fc614a0"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b3526515-4a3d-4a94-895e-791fabf720c6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "79e7ec84-b64e-4b16-8d0a-c150e1178f3a",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:40 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "109"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              85,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              32,
+              83,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              45,
+              97,
+              100,
+              53,
+              53,
+              55,
+              50,
+              101,
+              97,
+              45,
+              97,
+              50,
+              50,
+              102,
+              45,
+              52,
+              98,
+              54,
+              50,
+              45,
+              98,
+              97,
+              51,
+              55,
+              45,
+              50,
+              97,
+              55,
+              102,
+              56,
+              49,
+              100,
+              51,
+              55,
+              101,
+              57,
+              50,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              50,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 109
+        },
+        "id": "c7cf7287-8b94-4d64-88cc-950c70aacc2d",
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Updated name is correct",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "af145903-8d3c-4b0d-a721-5ab5e9dd0274",
+          "length": 11,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "93902aec-4803-498d-8b46-8e5c62c5027a"
+        },
+        "item": {
+          "id": "cfd0789f-55b5-4128-97dc-ffa462363c17",
+          "name": "Delete Student",
+          "request": {
+            "url": {
+              "path": [
+                "students",
+                "{{studentId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "6079c74d-c030-49d5-b1e9-2acfb4bf2f75",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "_lastExecutionId": "9d19973d-0e3f-4203-9876-68d265c3296a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d33af65c-3bfb-4e2e-b137-432009243c40",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "3ac555de-c423-4c3d-b3d6-0d500566dfd2",
+          "status": "No Content",
+          "code": 204,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:41 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": []
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 0
+        },
+        "id": "cfd0789f-55b5-4128-97dc-ffa462363c17",
+        "assertions": [
+          {
+            "assertion": "Status code is 204",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "14e0af9a-7040-478c-be7d-a9f081703551",
+          "length": 11,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "6d2e1121-eeb5-45e6-8caa-482cc2e35d1e"
+        },
+        "item": {
+          "id": "6d98631c-8d01-4998-9467-8b2ebf1b4131",
+          "name": "Get Deleted Student",
+          "request": {
+            "url": {
+              "path": [
+                "students",
+                "{{studentId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e3aeb7ff-9e39-4cda-a201-e2a622f40d4e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Deleted student returns 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ],
+                "_lastExecutionId": "572849f8-568c-4a99-ae3c-3503be4530b7"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "9fd08ea5-9214-4179-9fd2-7eaab79e04a8",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "e24a0745-fd93-4135-aaf6-a315c106b030",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:41 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "30"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              83,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 30
+        },
+        "id": "6d98631c-8d01-4998-9467-8b2ebf1b4131",
+        "assertions": [
+          {
+            "assertion": "Deleted student returns 404",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "fe373ea2-cbd1-45f1-86ad-b416b8ab56f3",
+          "length": 11,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "f2e1a0e5-fbdc-4323-9201-bafd01ce793e"
+        },
+        "item": {
+          "id": "dea52b4c-961f-4fd1-a0ef-29b5f05f4b3a",
+          "name": "Negatif test",
+          "request": {
+            "url": {
+              "path": [
+                "students"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"student-{{$guid}}@example.com\",\r\n    \"age\": 22\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ff127dff-5630-4679-a6c8-614abe94178d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Missing name returns 422\", function () {",
+                  "    pm.response.to.have.status(422);",
+                  "});"
+                ],
+                "_lastExecutionId": "95643c71-29aa-411f-ab5a-77b4dc338506"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "47ae9818-5645-43af-bd39-b689b6550e88",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "93",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"email\": \"student-516ff138-c82c-45a9-827f-525d4fc85465@example.com\",\r\n    \"age\": 22\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "fe43c399-a068-4bd6-963b-46c713538925",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:41 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "162"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              91,
+              123,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              109,
+              105,
+              115,
+              115,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              108,
+              111,
+              99,
+              34,
+              58,
+              91,
+              34,
+              98,
+              111,
+              100,
+              121,
+              34,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              93,
+              44,
+              34,
+              109,
+              115,
+              103,
+              34,
+              58,
+              34,
+              70,
+              105,
+              101,
+              108,
+              100,
+              32,
+              114,
+              101,
+              113,
+              117,
+              105,
+              114,
+              101,
+              100,
+              34,
+              44,
+              34,
+              105,
+              110,
+              112,
+              117,
+              116,
+              34,
+              58,
+              123,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              115,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              45,
+              53,
+              49,
+              54,
+              102,
+              102,
+              49,
+              51,
+              56,
+              45,
+              99,
+              56,
+              50,
+              99,
+              45,
+              52,
+              53,
+              97,
+              57,
+              45,
+              56,
+              50,
+              55,
+              102,
+              45,
+              53,
+              50,
+              53,
+              100,
+              52,
+              102,
+              99,
+              56,
+              53,
+              52,
+              54,
+              53,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              50,
+              50,
+              125,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 162
+        },
+        "id": "dea52b4c-961f-4fd1-a0ef-29b5f05f4b3a",
+        "assertions": [
+          {
+            "assertion": "Missing name returns 422",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c13d4060-544f-4f14-9e04-21cb1a392a51",
+          "length": 11,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "603536ea-bae9-4a6c-b380-4fc36d501f6d"
+        },
+        "item": {
+          "id": "9fa66be7-dee7-475d-ab43-699f7253ad72",
+          "name": "Minimum Age Invalid",
+          "request": {
+            "url": {
+              "path": [
+                "students"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-{{$guid}}@example.com\",\r\n    \"age\": 17\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9bbe8eb4-5c4c-4c3d-b6b4-d86cdd4c6da5",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid age returns 422\", function () {",
+                  "    pm.response.to.have.status(422);",
+                  "});"
+                ],
+                "_lastExecutionId": "d2deb922-5086-4cf0-9a93-10a2b3966495"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "db75ab82-7d59-41f7-8c52-05307552096d",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "124",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-bec38ffe-4753-4baa-87a5-11f6285a0437@example.com\",\r\n    \"age\": 17\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "88229c46-e6f6-47bd-b3c4-92949f8d620b",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:41 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "142"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              91,
+              123,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              103,
+              114,
+              101,
+              97,
+              116,
+              101,
+              114,
+              95,
+              116,
+              104,
+              97,
+              110,
+              95,
+              101,
+              113,
+              117,
+              97,
+              108,
+              34,
+              44,
+              34,
+              108,
+              111,
+              99,
+              34,
+              58,
+              91,
+              34,
+              98,
+              111,
+              100,
+              121,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              93,
+              44,
+              34,
+              109,
+              115,
+              103,
+              34,
+              58,
+              34,
+              73,
+              110,
+              112,
+              117,
+              116,
+              32,
+              115,
+              104,
+              111,
+              117,
+              108,
+              100,
+              32,
+              98,
+              101,
+              32,
+              103,
+              114,
+              101,
+              97,
+              116,
+              101,
+              114,
+              32,
+              116,
+              104,
+              97,
+              110,
+              32,
+              111,
+              114,
+              32,
+              101,
+              113,
+              117,
+              97,
+              108,
+              32,
+              116,
+              111,
+              32,
+              49,
+              56,
+              34,
+              44,
+              34,
+              105,
+              110,
+              112,
+              117,
+              116,
+              34,
+              58,
+              49,
+              55,
+              44,
+              34,
+              99,
+              116,
+              120,
+              34,
+              58,
+              123,
+              34,
+              103,
+              101,
+              34,
+              58,
+              49,
+              56,
+              125,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 142
+        },
+        "id": "9fa66be7-dee7-475d-ab43-699f7253ad72",
+        "assertions": [
+          {
+            "assertion": "Invalid age returns 422",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e957f684-3858-4786-bc15-a782749e61d8",
+          "length": 11,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "9916beba-c51b-4d50-a0bf-afc7c9f7ecd1"
+        },
+        "item": {
+          "id": "31d39b4c-3a12-4f89-bb6f-9e7ed1a928bc",
+          "name": "Minimum Age Valid",
+          "request": {
+            "url": {
+              "path": [
+                "students"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-{{$guid}}@example.com\",\r\n    \"age\": 18\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5f7b1f0f-c6b3-49e1-8533-1c8b538619cb",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Valid age returns 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ],
+                "_lastExecutionId": "d8ab8a3f-f355-401a-a0f7-e659ad31ae92"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "96ea39a5-552e-43b6-8fcf-2b25ab466062",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "124",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-170b6f0a-b66a-42be-8718-2519f55d2a8c@example.com\",\r\n    \"age\": 18\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "2da9cca5-2e36-494b-96e3-96f876490ed4",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:41 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "108"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              66,
+              111,
+              117,
+              110,
+              100,
+              97,
+              114,
+              121,
+              32,
+              84,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              98,
+              111,
+              117,
+              110,
+              100,
+              97,
+              114,
+              121,
+              45,
+              49,
+              55,
+              48,
+              98,
+              54,
+              102,
+              48,
+              97,
+              45,
+              98,
+              54,
+              54,
+              97,
+              45,
+              52,
+              50,
+              98,
+              101,
+              45,
+              56,
+              55,
+              49,
+              56,
+              45,
+              50,
+              53,
+              49,
+              57,
+              102,
+              53,
+              53,
+              100,
+              50,
+              97,
+              56,
+              99,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              49,
+              56,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 108
+        },
+        "id": "31d39b4c-3a12-4f89-bb6f-9e7ed1a928bc",
+        "assertions": [
+          {
+            "assertion": "Valid age returns 201",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d01bcece-5527-4aef-a330-73117a28d4cb",
+          "length": 11,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "bfc61c11-bc5f-43ee-9528-e8ab2fbd2bb7"
+        },
+        "item": {
+          "id": "ae158f3c-fdc3-4a11-9633-5e66834fd22d",
+          "name": "Maximum Age Valid",
+          "request": {
+            "url": {
+              "path": [
+                "students"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-{{$guid}}@example.com\",\r\n    \"age\": 70\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9433884c-a4df-460b-994e-47624a05c12c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Valid age returns 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ],
+                "_lastExecutionId": "7b1670cd-9b6c-449f-b33f-02e7a427f0d4"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "90e06cd8-52bb-472b-a258-d01abc9d6812",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "124",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-a85f80e0-b75e-4947-a3a5-cbef11206807@example.com\",\r\n    \"age\": 70\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "7a7192ef-c8db-497b-a2db-ded5a7b5cd1b",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:41 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "108"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              51,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              66,
+              111,
+              117,
+              110,
+              100,
+              97,
+              114,
+              121,
+              32,
+              84,
+              101,
+              115,
+              116,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              98,
+              111,
+              117,
+              110,
+              100,
+              97,
+              114,
+              121,
+              45,
+              97,
+              56,
+              53,
+              102,
+              56,
+              48,
+              101,
+              48,
+              45,
+              98,
+              55,
+              53,
+              101,
+              45,
+              52,
+              57,
+              52,
+              55,
+              45,
+              97,
+              51,
+              97,
+              53,
+              45,
+              99,
+              98,
+              101,
+              102,
+              49,
+              49,
+              50,
+              48,
+              54,
+              56,
+              48,
+              55,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              58,
+              55,
+              48,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 108
+        },
+        "id": "ae158f3c-fdc3-4a11-9633-5e66834fd22d",
+        "assertions": [
+          {
+            "assertion": "Valid age returns 201",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "53026a89-f832-4e18-942a-6d117ebc6e6c",
+          "length": 11,
+          "cycles": 1,
+          "position": 10,
+          "iteration": 0,
+          "httpRequestId": "b1da9c43-7d7f-4982-a349-5a16412d0af1"
+        },
+        "item": {
+          "id": "fb2903a0-8c87-452b-93b9-5a209cdf026f",
+          "name": "Maximum Age Invalid",
+          "request": {
+            "url": {
+              "path": [
+                "students"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-{{$guid}}@example.com\",\r\n    \"age\": 71\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "6925cb00-48b1-40ab-b9da-ba9aaee65013",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid age returns 422\", function () {",
+                  "    pm.response.to.have.status(422);",
+                  "});"
+                ],
+                "_lastExecutionId": "62ea6aaa-b616-41ba-ab69-310fe4c7a5cb"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8001",
+            "path": [
+              "students"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "30a2d028-d0b6-4067-bf35-9b420f298676",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8001",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "124",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\r\n    \"name\": \"Boundary Test\",\r\n    \"email\": \"boundary-4fba1d8b-dc87-4f90-a567-0fc555d2377b@example.com\",\r\n    \"age\": 71\r\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "c25adb60-bcbe-4b9c-94fa-70fd50b82654",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 27 Dec 2026 18:12:41 GMT"
+            },
+            {
+              "key": "server",
+              "value": "uvicorn"
+            },
+            {
+              "key": "content-length",
+              "value": "136"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              101,
+              116,
+              97,
+              105,
+              108,
+              34,
+              58,
+              91,
+              123,
+              34,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              108,
+              101,
+              115,
+              115,
+              95,
+              116,
+              104,
+              97,
+              110,
+              95,
+              101,
+              113,
+              117,
+              97,
+              108,
+              34,
+              44,
+              34,
+              108,
+              111,
+              99,
+              34,
+              58,
+              91,
+              34,
+              98,
+              111,
+              100,
+              121,
+              34,
+              44,
+              34,
+              97,
+              103,
+              101,
+              34,
+              93,
+              44,
+              34,
+              109,
+              115,
+              103,
+              34,
+              58,
+              34,
+              73,
+              110,
+              112,
+              117,
+              116,
+              32,
+              115,
+              104,
+              111,
+              117,
+              108,
+              100,
+              32,
+              98,
+              101,
+              32,
+              108,
+              101,
+              115,
+              115,
+              32,
+              116,
+              104,
+              97,
+              110,
+              32,
+              111,
+              114,
+              32,
+              101,
+              113,
+              117,
+              97,
+              108,
+              32,
+              116,
+              111,
+              32,
+              55,
+              48,
+              34,
+              44,
+              34,
+              105,
+              110,
+              112,
+              117,
+              116,
+              34,
+              58,
+              55,
+              49,
+              44,
+              34,
+              99,
+              116,
+              120,
+              34,
+              58,
+              123,
+              34,
+              108,
+              101,
+              34,
+              58,
+              55,
+              48,
+              125,
+              125,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 136
+        },
+        "id": "fb2903a0-8c87-452b-93b9-5a209cdf026f",
+        "assertions": [
+          {
+            "assertion": "Invalid age returns 422",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 1116
+    },
+    "failures": [],
+    "error": null
+  }
+}
