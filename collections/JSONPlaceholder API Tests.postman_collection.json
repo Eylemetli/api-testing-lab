@@ -1,0 +1,228 @@
+{
+  "info": {
+    "_postman_id": "e5c68db6-4064-4df6-b7db-4a5e873f6904",
+    "name": "JSONPlaceholder API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34649989"
+  },
+  "item": [
+    {
+      "name": "Get Single Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// HTTP durum kodunu kontrol et",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Gonderi ID degerini kontrol et",
+              "pm.test(\"Post ID is correct\", function () {",
+              "    pm.expect(pm.response.json().id)",
+              "        .to.eql(Number(pm.variables.get(\"postId\")));",
+              "});",
+              "",
+              "// Kullanici ID degerini kontrol et",
+              "pm.test(\"User ID is correct\", function () {",
+              "    pm.expect(pm.response.json().userId)",
+              "        .to.eql(Number(pm.variables.get(\"userId\")));",
+              "});",
+              "",
+              "// Veri tiplerini kontrol et",
+              "pm.test(\"Response data types are correct\", function () {",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.expect(data.id).to.be.a(\"number\");",
+              "    pm.expect(data.userId).to.be.a(\"number\");",
+              "    pm.expect(data.title).to.be.a(\"string\");",
+              "    pm.expect(data.body).to.be.a(\"string\");",
+              "});",
+              "",
+              "// Yanit formatini kontrol et",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Posts by User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// HTTP durum kodunu kontrol et",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Yanitin bos olmayan bir dizi oldugunu kontrol et",
+              "pm.test(\"Response is a non-empty array\", function () {",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.expect(data).to.be.an(\"array\");",
+              "    pm.expect(data.length).to.be.above(0);",
+              "});",
+              "",
+              "// Tum kayitlarin dogru kullaniciya ait oldugunu kontrol et",
+              "pm.test(\"All posts belong to the correct user\", function () {",
+              "    const data = pm.response.json();",
+              "",
+              "    data.forEach(function (post) {",
+              "        pm.expect(post.userId)",
+              "            .to.eql(Number(pm.variables.get(\"userId\")));",
+              "    });",
+              "});",
+              "",
+              "// Tum kayitlarin veri tiplerini kontrol et",
+              "pm.test(\"All posts have correct data types\", function () {",
+              "    const data = pm.response.json();",
+              "",
+              "    data.forEach(function (post) {",
+              "        pm.expect(post.id).to.be.a(\"number\");",
+              "        pm.expect(post.userId).to.be.a(\"number\");",
+              "        pm.expect(post.title).to.be.a(\"string\");",
+              "        pm.expect(post.body).to.be.a(\"string\");",
+              "    });",
+              "});",
+              "",
+              "// Yanit formatini kontrol et",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?userId={{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "{{userId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Kaydin basariyla olusturuldugunu kontrol et",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Gonderilen basligin dogru dondugunu kontrol et",
+              "pm.test(\"Title is correct\", function () {",
+              "    pm.expect(pm.response.json().title).to.eql(\"API testi\");",
+              "});",
+              "",
+              "// Gonderi icerigini kontrol et",
+              "pm.test(\"Body is correct\", function () {",
+              "    pm.expect(pm.response.json().body)",
+              "        .to.eql(\"Postman uygulaması\");",
+              "});",
+              "",
+              "// Kullanici ID degerini kontrol et",
+              "pm.test(\"User ID is correct\", function () {",
+              "    pm.expect(pm.response.json().userId)",
+              "        .to.eql(Number(pm.variables.get(\"userId\")));",
+              "});",
+              "",
+              "// Yeni kaydin ID degerini kontrol et",
+              "pm.test(\"New post has a valid ID\", function () {",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.expect(data.id).to.be.a(\"number\");",
+              "    pm.expect(data.id).to.be.above(0);",
+              "});",
+              "",
+              "// Yanit formatini kontrol et",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"API testi\",\r\n    \"body\": \"Postman uygulaması\",\r\n    \"userId\": {{userId}}\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "postId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    }
+  ]
+}
